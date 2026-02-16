@@ -38,6 +38,7 @@ $conn->close();
                 <a href="index.php" class="logo">MovieRec</a>
                 <ul class="nav-links">
                     <li><a href="index.php" class="active">Home</a></li>
+                    <li><a href="user_select.php">AI Picks</a></li>
                     <li><a href="admin.php">Manage Movies</a></li>
                 </ul>
             </div>

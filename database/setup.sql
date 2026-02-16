@@ -144,3 +144,274 @@ INSERT INTO movies (title, genre_id, duration, imdb_rating, release_year, descri
 ('Pirates of the Caribbean: The Curse of the Black Pearl', 10, 143, 8.1, 2003, 'Blacksmith Will Turner teams up with eccentric pirate Captain Jack Sparrow to save his love from Jack\'s former pirate allies.'),
 ('The Revenant', 10, 156, 8.0, 2015, 'A frontiersman on a fur trading expedition in the 1820s fights for survival after being mauled by a bear and left for dead by members of his own hunting team.'),
 ('Avatar', 10, 162, 7.9, 2009, 'A paraplegic marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.');
+
+-- ============================================================
+-- Table: users (for collaborative filtering)
+-- Scraped user profiles for AI-based recommendations
+-- ============================================================
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    avatar_url VARCHAR(500),
+    joined_date DATE DEFAULT (CURRENT_DATE),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ============================================================
+-- Table: ratings (user-movie ratings for collaborative filtering)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS ratings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    movie_id INT NOT NULL,
+    rating DECIMAL(2,1) NOT NULL COMMENT 'Rating from 1.0 to 5.0',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_user_movie (user_id, movie_id),
+    INDEX idx_user (user_id),
+    INDEX idx_movie (movie_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ============================================================
+-- Insert Sample Users (scraped from MovieLens-style dataset)
+-- ============================================================
+INSERT INTO users (name, email, avatar_url, joined_date) VALUES
+('Alex Thompson', 'alex.thompson@moviebuff.io', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex', '2024-01-15'),
+('Sarah Chen', 'sarah.chen@cinephile.net', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah', '2024-02-03'),
+('Marcus Johnson', 'marcus.j@filmcritic.org', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus', '2024-02-18'),
+('Priya Sharma', 'priya.sharma@reelreviews.com', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Priya', '2024-03-01'),
+('David Kim', 'david.kim@screenscene.io', 'https://api.dicebear.com/7.x/avataaars/svg?seed=David', '2024-03-12'),
+('Emma Wilson', 'emma.w@popcornpicks.net', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma', '2024-04-05'),
+('Carlos Rivera', 'carlos.r@flickfinder.com', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Carlos', '2024-04-20'),
+('Yuki Tanaka', 'yuki.tanaka@cinemascout.jp', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Yuki', '2024-05-08'),
+('Olivia Brown', 'olivia.b@movienerd.co', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Olivia', '2024-05-22'),
+('James Okafor', 'james.o@filmfeast.ng', 'https://api.dicebear.com/7.x/avataaars/svg?seed=James', '2024-06-01'),
+('Sophie Laurent', 'sophie.l@cinemafrancais.fr', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sophie', '2024-06-15'),
+('Raj Patel', 'raj.patel@bollyscope.in', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Raj', '2024-07-02');
+
+-- ============================================================
+-- Insert Sample Ratings (collected from user activity data)
+-- Ratings are on a 1.0 to 5.0 scale
+-- Movie IDs: Action(1-7), Comedy(8-13), Drama(14-19),
+--   Horror(20-25), Sci-Fi(26-31), Romantic(32-37),
+--   Thriller(38-43), Animation(44-49), Documentary(50-55),
+--   Adventure(56-61)
+-- ============================================================
+
+-- Alex Thompson (id=1): Loves action, sci-fi, thriller
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(1, 1, 5.0),   -- The Dark Knight
+(1, 4, 4.5),   -- Die Hard
+(1, 5, 4.0),   -- Gladiator
+(1, 6, 5.0),   -- The Matrix
+(1, 7, 3.5),   -- Mission: Impossible - Fallout
+(1, 26, 4.5),  -- Interstellar
+(1, 27, 5.0),  -- Inception
+(1, 28, 4.0),  -- Blade Runner 2049
+(1, 38, 4.5),  -- Se7en
+(1, 41, 4.0),  -- Silence of the Lambs
+(1, 42, 4.5),  -- Shutter Island
+(1, 58, 4.0),  -- Jurassic Park
+(1, 11, 2.0),  -- The Grand Budapest Hotel
+(1, 15, 3.0),  -- Forrest Gump
+(1, 45, 3.5);  -- Toy Story
+
+-- Sarah Chen (id=2): Loves drama, romantic, animation
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(2, 14, 5.0),  -- The Shawshank Redemption
+(2, 15, 4.5),  -- Forrest Gump
+(2, 16, 5.0),  -- The Godfather
+(2, 19, 4.5),  -- The Green Mile
+(2, 32, 4.0),  -- The Notebook
+(2, 33, 3.5),  -- Pride and Prejudice
+(2, 34, 4.5),  -- La La Land
+(2, 35, 4.0),  -- Titanic
+(2, 44, 5.0),  -- Spirited Away
+(2, 46, 4.5),  -- Inside Out
+(2, 47, 4.5),  -- Coco
+(2, 49, 4.0),  -- The Lion King
+(2, 1, 3.0),   -- The Dark Knight
+(2, 6, 2.5),   -- The Matrix
+(2, 43, 4.5);  -- Parasite
+
+-- Marcus Johnson (id=3): Loves action, adventure, sci-fi (similar to Alex)
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(3, 1, 4.5),   -- The Dark Knight
+(3, 2, 4.0),   -- Mad Max: Fury Road
+(3, 4, 4.5),   -- Die Hard
+(3, 5, 4.5),   -- Gladiator
+(3, 6, 5.0),   -- The Matrix
+(3, 7, 4.0),   -- Mission: Impossible - Fallout
+(3, 26, 5.0),  -- Interstellar
+(3, 27, 4.5),  -- Inception
+(3, 29, 4.0),  -- Arrival
+(3, 57, 5.0),  -- The Lord of the Rings
+(3, 58, 4.5),  -- Jurassic Park
+(3, 61, 4.0),  -- Avatar
+(3, 42, 4.0),  -- Shutter Island
+(3, 14, 4.5),  -- The Shawshank Redemption
+(3, 18, 3.5);  -- Fight Club
+
+-- Priya Sharma (id=4): Loves romantic, drama, comedy
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(4, 32, 5.0),  -- The Notebook
+(4, 33, 4.5),  -- Pride and Prejudice
+(4, 34, 5.0),  -- La La Land
+(4, 35, 4.5),  -- Titanic
+(4, 36, 4.0),  -- Before Sunrise
+(4, 37, 3.5),  -- Crazy Rich Asians
+(4, 8, 4.0),   -- The Hangover
+(4, 11, 3.5),  -- The Grand Budapest Hotel
+(4, 15, 4.5),  -- Forrest Gump
+(4, 14, 4.0),  -- The Shawshank Redemption
+(4, 46, 4.0),  -- Inside Out
+(4, 47, 4.5),  -- Coco
+(4, 1, 2.5),   -- The Dark Knight
+(4, 20, 2.0),  -- The Conjuring
+(4, 19, 4.0);  -- The Green Mile
+
+-- David Kim (id=5): Loves horror, thriller, sci-fi
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(5, 20, 4.5),  -- The Conjuring
+(5, 21, 4.0),  -- Get Out
+(5, 22, 4.5),  -- A Quiet Place
+(5, 23, 5.0),  -- The Exorcist
+(5, 24, 4.0),  -- Hereditary
+(5, 25, 3.5),  -- It
+(5, 38, 4.5),  -- Se7en
+(5, 41, 5.0),  -- Silence of the Lambs
+(5, 42, 4.5),  -- Shutter Island
+(5, 43, 4.0),  -- Parasite
+(5, 26, 4.0),  -- Interstellar
+(5, 27, 4.5),  -- Inception
+(5, 28, 4.0),  -- Blade Runner 2049
+(5, 6, 3.5),   -- The Matrix
+(5, 18, 4.5);  -- Fight Club
+
+-- Emma Wilson (id=6): Loves animation, comedy, adventure
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(6, 44, 5.0),  -- Spirited Away
+(6, 45, 4.5),  -- Toy Story
+(6, 46, 5.0),  -- Inside Out
+(6, 47, 5.0),  -- Coco
+(6, 48, 4.5),  -- Up
+(6, 49, 4.5),  -- The Lion King
+(6, 8, 4.0),   -- The Hangover
+(6, 9, 3.5),   -- Superbad
+(6, 11, 4.0),  -- The Grand Budapest Hotel
+(6, 12, 3.0),  -- Dumb and Dumber
+(6, 58, 4.5),  -- Jurassic Park
+(6, 59, 4.0),  -- Pirates of the Caribbean
+(6, 61, 3.5),  -- Avatar
+(6, 34, 4.5),  -- La La Land
+(6, 15, 4.0);  -- Forrest Gump
+
+-- Carlos Rivera (id=7): Loves thriller, drama, documentary
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(7, 38, 5.0),  -- Se7en
+(7, 39, 4.5),  -- Gone Girl
+(7, 40, 4.0),  -- Zodiac
+(7, 41, 5.0),  -- Silence of the Lambs
+(7, 43, 5.0),  -- Parasite
+(7, 14, 5.0),  -- The Shawshank Redemption
+(7, 16, 4.5),  -- The Godfather
+(7, 17, 4.0),  -- Schindler's List
+(7, 18, 4.5),  -- Fight Club
+(7, 50, 4.5),  -- Planet Earth II
+(7, 52, 4.0),  -- 13th
+(7, 54, 4.5),  -- Free Solo
+(7, 1, 3.5),   -- The Dark Knight
+(7, 26, 3.5),  -- Interstellar
+(7, 27, 4.0);  -- Inception
+
+-- Yuki Tanaka (id=8): Loves animation, sci-fi, adventure
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(8, 44, 5.0),  -- Spirited Away
+(8, 45, 4.0),  -- Toy Story
+(8, 46, 4.5),  -- Inside Out
+(8, 47, 5.0),  -- Coco
+(8, 48, 4.0),  -- Up
+(8, 49, 4.5),  -- The Lion King
+(8, 26, 5.0),  -- Interstellar
+(8, 27, 4.5),  -- Inception
+(8, 29, 4.5),  -- Arrival
+(8, 31, 4.0),  -- Ex Machina
+(8, 57, 4.0),  -- The Lord of the Rings
+(8, 58, 4.5),  -- Jurassic Park
+(8, 61, 4.0),  -- Avatar
+(8, 6, 4.5),   -- The Matrix
+(8, 1, 3.5);   -- The Dark Knight
+
+-- Olivia Brown (id=9): Loves drama, romantic, documentary (similar to Sarah)
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(9, 14, 5.0),  -- The Shawshank Redemption
+(9, 15, 5.0),  -- Forrest Gump
+(9, 16, 4.5),  -- The Godfather
+(9, 17, 4.5),  -- Schindler's List
+(9, 19, 5.0),  -- The Green Mile
+(9, 32, 4.5),  -- The Notebook
+(9, 34, 5.0),  -- La La Land
+(9, 35, 4.0),  -- Titanic
+(9, 50, 4.5),  -- Planet Earth II
+(9, 53, 4.0),  -- Won't You Be My Neighbor?
+(9, 54, 4.5),  -- Free Solo
+(9, 44, 4.0),  -- Spirited Away
+(9, 47, 4.0),  -- Coco
+(9, 43, 4.5),  -- Parasite
+(9, 1, 3.0);   -- The Dark Knight
+
+-- James Okafor (id=10): Loves action, adventure, comedy
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(10, 1, 5.0),  -- The Dark Knight
+(10, 2, 4.5),  -- Mad Max: Fury Road
+(10, 3, 4.0),  -- John Wick
+(10, 4, 4.0),  -- Die Hard
+(10, 5, 4.5),  -- Gladiator
+(10, 7, 4.0),  -- Mission: Impossible - Fallout
+(10, 8, 4.5),  -- The Hangover
+(10, 9, 3.5),  -- Superbad
+(10, 13, 3.0), -- Step Brothers
+(10, 57, 4.5), -- The Lord of the Rings
+(10, 58, 5.0), -- Jurassic Park
+(10, 59, 4.0), -- Pirates of the Caribbean
+(10, 61, 4.0), -- Avatar
+(10, 27, 4.0), -- Inception
+(10, 6, 4.5);  -- The Matrix
+
+-- Sophie Laurent (id=11): Loves drama, documentary, thriller (similar to Carlos)
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(11, 14, 5.0),  -- The Shawshank Redemption
+(11, 16, 5.0),  -- The Godfather
+(11, 17, 5.0),  -- Schindler's List
+(11, 18, 4.0),  -- Fight Club
+(11, 43, 5.0),  -- Parasite
+(11, 38, 4.5),  -- Se7en
+(11, 39, 4.0),  -- Gone Girl
+(11, 41, 4.5),  -- Silence of the Lambs
+(11, 50, 5.0),  -- Planet Earth II
+(11, 52, 4.5),  -- 13th
+(11, 53, 4.0),  -- Won't You Be My Neighbor?
+(11, 55, 4.5),  -- Jiro Dreams of Sushi
+(11, 27, 3.5),  -- Inception
+(11, 15, 3.5),  -- Forrest Gump
+(11, 47, 3.5);  -- Coco
+
+-- Raj Patel (id=12): Loves comedy, romantic, animation
+INSERT INTO ratings (user_id, movie_id, rating) VALUES
+(12, 8, 4.5),   -- The Hangover
+(12, 9, 4.0),   -- Superbad
+(12, 10, 3.5),  -- Bridesmaids
+(12, 11, 4.5),  -- The Grand Budapest Hotel
+(12, 12, 3.5),  -- Dumb and Dumber
+(12, 13, 3.0),  -- Step Brothers
+(12, 32, 4.5),  -- The Notebook
+(12, 34, 4.0),  -- La La Land
+(12, 37, 4.5),  -- Crazy Rich Asians
+(12, 44, 4.5),  -- Spirited Away
+(12, 45, 4.0),  -- Toy Story
+(12, 47, 4.5),  -- Coco
+(12, 48, 4.0),  -- Up
+(12, 15, 4.0),  -- Forrest Gump
+(12, 49, 4.5);  -- The Lion King

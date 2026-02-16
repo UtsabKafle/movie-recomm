@@ -578,9 +578,589 @@ footer {
     font-size: 0.85rem;
 }
 
+/* ---------- User Selection Page ---------- */
+.user-select-section {
+    padding: 60px 0;
+}
+
+.user-select-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.user-select-header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.user-select-header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.user-profile-form {
+    display: contents;
+}
+
+.user-profile-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: inherit;
+    width: 100%;
+}
+
+.user-profile-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.user-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #ff6b6b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.user-profile-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.user-profile-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.user-select-info {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 30px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.user-select-info h3 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.user-select-info p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ---------- AI Hero Section ---------- */
+.ai-hero {
+    text-align: center;
+    padding: 60px 0 40px;
+    background: linear-gradient(180deg, rgba(229, 9, 20, 0.15) 0%, rgba(70, 130, 180, 0.08) 50%, transparent 100%);
+}
+
+.ai-hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), #ff6b6b);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.ai-hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.ai-hero p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ---------- AI Stats ---------- */
+.ai-stats-section {
+    padding: 30px 0;
+}
+
+.ai-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ai-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+}
+
+.ai-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.ai-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---------- Similar Users ---------- */
+.similar-users-section {
+    padding: 40px 0;
+}
+
+.similar-users-section h2,
+.ai-results-section h2,
+.genre-prefs-section h2,
+.ai-how-section h2,
+.rate-section h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.similar-users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.similar-user-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.similar-user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4682b4, #6bb3e0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.similar-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.similar-user-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.similar-user-match {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.match-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.match-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ff6b6b);
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+.match-percent {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.similar-user-common {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ---------- AI Results ---------- */
+.ai-results-section {
+    padding: 40px 0;
+}
+
+.ai-movie-card .ai-prediction {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ai-prediction-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.ai-prediction-score {
+    margin-bottom: 8px;
+}
+
+.ai-score-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.ai-score-max {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ai-confidence {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.confidence-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 2px;
+}
+
+.confidence-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ---------- Genre Preferences ---------- */
+.genre-prefs-section {
+    padding: 40px 0;
+}
+
+.genre-prefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.genre-pref-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 14px;
+}
+
+.genre-pref-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.genre-pref-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.genre-pref-bar {
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.genre-pref-fill {
+    height: 100%;
+    background: var(--warning);
+    border-radius: 2px;
+}
+
+/* ---------- How It Works ---------- */
+.ai-how-section {
+    padding: 40px 0 60px;
+}
+
+.ai-how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.ai-how-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+}
+
+.ai-how-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+
+.ai-how-card h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.ai-how-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ---------- Rate Movies Page ---------- */
+.rate-section {
+    padding: 40px 0 60px;
+}
+
+.rate-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.rate-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.rate-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.rate-filter .genre-btn {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.rate-movie-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rate-movie-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+}
+
+.rate-movie-item:hover {
+    border-color: var(--primary);
+}
+
+.rate-movie-item.rated {
+    border-left: 3px solid var(--success);
+}
+
+.rate-movie-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rate-movie-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.rate-movie-year {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.rate-movie-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.movie-genre-tag {
+    background: rgba(229, 9, 20, 0.15);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.rate-movie-action {
+    flex-shrink: 0;
+}
+
+.rate-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Star Rating CSS */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 2px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 1.4rem;
+    color: var(--border-color);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: var(--warning);
+}
+
+.btn-rate {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-rate:hover {
+    background: var(--primary-dark);
+}
+
+.current-rating {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.rate-cta {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ---------- Nav User Button ---------- */
+.nav-user {
+    background: rgba(229, 9, 20, 0.15);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--primary) !important;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-    .hero h1 {
+    .hero h1,
+    .ai-hero h1,
+    .user-select-header h1 {
         font-size: 1.6rem;
     }
 
@@ -609,6 +1189,43 @@ footer {
     }
 
     .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .ai-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ai-how-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .similar-users-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
         gap: 16px;
+    }
+
+    .rate-movie-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rate-movie-action {
+        width: 100%;
+    }
+
+    .rate-form {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .genre-prefs-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
