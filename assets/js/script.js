@@ -66,4 +66,41 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // ---------- AI Recommendation Page ----------
+    var aiUserSelect = document.getElementById('aiUserSelect');
+    var btnAiRecommend = document.getElementById('btnAiRecommend');
+
+    if (aiUserSelect && btnAiRecommend) {
+        // Validate user selection before submission
+        aiUserSelect.closest('form').addEventListener('submit', function (e) {
+            if (!aiUserSelect.value || aiUserSelect.value === '') {
+                e.preventDefault();
+                alert('Please select a user profile to generate AI recommendations.');
+                return false;
+            }
+        });
+    }
+
+    // Animate similarity bars on scroll into view
+    var similarityBars = document.querySelectorAll('.similarity-fill');
+    if (similarityBars.length > 0) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'width 0.8s ease-out';
+                    var targetWidth = entry.target.style.width;
+                    entry.target.style.width = '0%';
+                    setTimeout(function () {
+                        entry.target.style.width = targetWidth;
+                    }, 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        similarityBars.forEach(function (bar) {
+            observer.observe(bar);
+        });
+    }
 });

@@ -578,6 +578,314 @@ footer {
     font-size: 0.85rem;
 }
 
+/* ---------- AI Recommendations Page ---------- */
+.ai-hero {
+    background: linear-gradient(180deg, rgba(108, 99, 255, 0.2) 0%, rgba(229, 9, 20, 0.08) 100%);
+}
+
+.ai-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #6c63ff, #e50914);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* User Selection */
+.ai-user-section {
+    padding: 40px 0;
+}
+
+.ai-user-section h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.ai-user-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.user-select-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.user-select-wrapper select {
+    flex: 1;
+}
+
+.btn-ai {
+    width: auto;
+    white-space: nowrap;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #6c63ff, var(--primary));
+}
+
+.btn-ai:hover {
+    background: linear-gradient(135deg, #5a52d5, var(--primary-dark));
+}
+
+/* AI Stats Grid */
+.ai-stats-section {
+    padding: 30px 0;
+}
+
+.ai-stats-section h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+}
+
+.ai-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.ai-stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.ai-stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.ai-stat-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6c63ff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+}
+
+.ai-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Similar Users */
+.ai-similar-section {
+    padding: 30px 0;
+}
+
+.ai-similar-section h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.similar-users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.similar-user-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.similar-user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.similar-user-rank {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.similar-user-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, var(--primary));
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.similar-user-name {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.similar-user-score {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.similarity-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.similarity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c63ff, var(--primary));
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.similarity-value {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* AI Movie Card Enhancements */
+.ai-movie-card .movie-card-header {
+    background-color: rgba(108, 99, 255, 0.1);
+}
+
+.ai-prediction {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ai-prediction-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.ai-prediction-stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.pred-star {
+    color: var(--border-color);
+    font-size: 1.1rem;
+}
+
+.pred-star.filled {
+    color: #6c63ff;
+}
+
+.pred-star.half {
+    color: #6c63ff;
+    opacity: 0.6;
+}
+
+.pred-score {
+    margin-left: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6c63ff;
+}
+
+.ai-confidence {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* How It Works Section */
+.ai-howit-section {
+    padding: 50px 0 60px;
+    background-color: rgba(108, 99, 255, 0.03);
+}
+
+.ai-howit-section h2 {
+    text-align: center;
+    margin-bottom: 32px;
+    font-size: 1.4rem;
+}
+
+.ai-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.ai-step-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.ai-step-card:hover {
+    transform: translateY(-3px);
+}
+
+.ai-step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, var(--primary));
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.ai-step-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.ai-step-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
     .hero h1 {
@@ -610,5 +918,25 @@ footer {
 
     .nav-links {
         gap: 16px;
+    }
+
+    .user-select-wrapper {
+        flex-direction: column;
+    }
+
+    .btn-ai {
+        width: 100%;
+    }
+
+    .ai-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .similar-users-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ai-steps-grid {
+        grid-template-columns: 1fr;
     }
 }
