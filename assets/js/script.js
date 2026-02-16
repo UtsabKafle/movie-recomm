@@ -56,6 +56,41 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // ---------- AI Recommendation Page ----------
+    var aiUserSelect = document.getElementById('aiUserSelect');
+    var btnAiRecommend = document.getElementById('btnAiRecommend');
+
+    if (aiUserSelect && btnAiRecommend) {
+        // Auto-submit when user selection changes
+        aiUserSelect.addEventListener('change', function () {
+            if (this.value) {
+                this.closest('form').submit();
+            }
+        });
+    }
+
+    // Animate similarity bars and confidence bars on scroll
+    var animatedBars = document.querySelectorAll('.similarity-fill, .confidence-fill');
+    if (animatedBars.length > 0) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'width 0.8s ease-out';
+                    var targetWidth = entry.target.style.width;
+                    entry.target.style.width = '0%';
+                    setTimeout(function () {
+                        entry.target.style.width = targetWidth;
+                    }, 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        animatedBars.forEach(function (bar) {
+            observer.observe(bar);
+        });
+    }
+
     // ---------- Delete Confirmation (Admin) ----------
     var deleteButtons = document.querySelectorAll('.btn-delete');
 

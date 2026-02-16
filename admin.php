@@ -123,6 +123,7 @@ $conn->close();
                 <a href="index.php" class="logo">MovieRec</a>
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
+                    <li><a href="ai_recommend.php">AI Recommendations</a></li>
                     <li><a href="admin.php" class="active">Manage Movies</a></li>
                 </ul>
             </div>
